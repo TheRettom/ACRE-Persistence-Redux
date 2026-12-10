@@ -31,7 +31,7 @@ private _new = _current - GVAR(handledRadios);
 
 if (_new isEqualTo []) exitWith {false};
 
-private _settings = call FUNC(getSavedSettings);
+private _settings = [] call FUNC(getSavedSettings);
 
 // Remember these radios either way, so a save made later does not get applied over a radio the player is already using
 GVAR(handledRadios) append _new;
