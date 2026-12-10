@@ -20,7 +20,7 @@
  * Public: No
  */
 
-private _settings = call FUNC(getSavedSettings);
+private _settings = [] call FUNC(getSavedSettings);
 
 // Check if previous settings exist, if not exit with a hint
 if (_settings isEqualTo []) exitWith {
