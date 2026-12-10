@@ -63,11 +63,9 @@ player addEventHandler ["Respawn", {
         _spatial = [_x] call acre_api_fnc_getRadioSpatial;
         _spatials pushBack _spatial;
     } forEach _radios;
-    [
-        {
-            params ["_baseRadios", "_channels", "_volumes", "_spatials", "_unit"];
-            [_unit] call acre_api_fnc_hasRadio;},
-        {
+    // Puts the corpse's settings on the radios that already have their ACRE ID. Also run when the wait below
+    // times out, so a slow ID assignment restores what is there instead of nothing.
+    private _restore = {
             params ["_baseRadios", "_channels", "_volumes", "_spatials", "_unit"];
             // Get the radio list from the player's inventory
             private _radios = [] call acre_api_fnc_getCurrentRadioList;
@@ -105,9 +103,19 @@ player addEventHandler ["Respawn", {
             } forEach _radios;
             // These radios now carry the settings from the corpse, automatic apply must not overwrite them
             GVAR(handledRadios) append _radios;
+    };
+    // ACRE gives each respawned radio its ID one at a time (a server round trip each). hasRadio turns true with
+    // the FIRST one, so waiting on it alone restored only the radios that happened to be ready (often one of two).
+    // isInitialized is true once no radio on the unit is still waiting for its ID.
+    [
+        {
+            params ["_baseRadios", "_channels", "_volumes", "_spatials", "_unit"];
+            [_unit] call acre_api_fnc_hasRadio && {[_unit] call acre_api_fnc_isInitialized}
         },
+        _restore,
         [_baseRadios, _channels, _volumes, _spatials, _unit],
-        GVAR(restoreRadiosOnRespawnDelay)
+        GVAR(restoreRadiosOnRespawnDelay),
+        _restore
     ] call CBA_fnc_waitUntilAndExecute;
 
 }];
