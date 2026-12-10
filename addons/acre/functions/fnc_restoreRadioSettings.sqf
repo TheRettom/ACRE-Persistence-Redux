@@ -20,7 +20,7 @@
  * Public: No
  */
 
-private _settings = call FUNC(getSavedSettings);
+private _settings = [] call FUNC(getSavedSettings);
 
 if (_settings isEqualTo []) exitWith {
     ["acre_persistence", "ACRE Persistence", "There are no saved settings", format ["Server: %1", call FUNC(getServerKey)], 3, [1, 0.8, 0, 1]] call acre_sys_list_fnc_displayHint;
