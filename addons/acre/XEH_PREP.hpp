@@ -10,3 +10,6 @@ PREP(applySettings);
 PREP(initAutoApply);
 PREP(scheduleAutoApply);
 PREP(autoApply);
+PREP(readRadioSettings);
+PREP(markHandled);
+PREP(warnPresetMismatch);

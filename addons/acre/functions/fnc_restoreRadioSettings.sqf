@@ -3,7 +3,7 @@
  * File: fnc_restoreRadioSettings.sqf
  * Author: Darojax, KrippeJaevel, Mildly_Interested, fork contributors
  * Date: 2023-08-24
- * Last Update: 2026-11-04
+ * Last Update: 2026-12-14
  * License: GNU General Public License v3.0 only - https://www.gnu.org/licenses/gpl-3.0-standalone.html
  *
  * Get radio config for the current server from profileNamespace and apply to radios in player's inventory.
@@ -32,7 +32,11 @@ private _subtitle = [format ["Server: %1", _key], format ["Server: %1 (older sha
 
 // Apply to all radios and set PTT. A manual restore counts as handled, so auto-apply never touches these radios afterwards
 private _result = [_settings] call FUNC(applySettings);
-GVAR(handledRadios) append ([] call acre_api_fnc_getCurrentRadioList);
+[[] call acre_api_fnc_getCurrentRadioList] call FUNC(markHandled);
+
+if (_result > 0) then {
+    [_settings] call FUNC(warnPresetMismatch);
+};
 
 switch (_result) do {
     case -1: {
