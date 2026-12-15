@@ -5,6 +5,10 @@ Save your radio configuration between missions and restore it automatically upon
 - Save and load your radio configuration between sessions
 - Restore radio configuration on respawn
 - Configure default direct speech volume for group leaders and players
+- Radio settings are saved per server (by server name, or by an IP/domain you enter in the CBA settings)
+- Optionally apply your saved settings automatically to new radios, e.g. after loading an ACE Arsenal loadout (CBA setting, off by default)
+- Saves and restores the power state (on/off) of each radio
+- Warns you when the mission gives your radios a different preset than the one you saved with, since the saved channel numbers then lead to different frequencies
 
 ## Requirements
 - CBA
@@ -26,8 +30,12 @@ All configuration is done via CBA settings.
 ![CBA Settings](data/CBA_settings.png)
 
 ### Limitations
-- The power state of radios cannot be saved or restored, if you'd like to disable radios turn their volume to 0.
 - The radio configuration data is specific to your used Arma 3 profile, if you switch profiles it won't be available.
+- Arma 3 scripts cannot read the IP address or domain you connected to. Servers are told apart by their server name (hostname in server.cfg), or by the 'Server profile name' you set in the CBA settings, or by the 'Server ID' a server owner sets.
+- Automatic apply only configures radios it has not configured yet this session; it never overwrites a radio you already have. The PTT assignment is only set when all your radios are new.
+- Channels are saved as channel numbers, which belong to the radio preset the mission uses. Restoring onto a different preset gives different frequencies; you get a warning hint when that happens.
+- ACRE has no public function to switch a radio on or off, so the power state is restored with the same internal data event ACRE's own radio screens use.
+- Saves made with older versions have no power state or preset recorded. Save once again to add them.
 
 ## FAQ
 #### Is this a clientside mod?
